@@ -34,6 +34,10 @@ On the Forever client the game reports melee abilities as "in range" however far
 
 With a game controller, the **B** button closes the RangeShade options, like the X and Escape do. While a window is open, B closes it; once it is closed, B goes back to whatever you have it set to. When a fight starts, B goes straight back to its usual job, even with the window open.
 
+## Found a bug?
+
+If something goes wrong, RangeShade notes the Lua error and says so in chat once. Type `/rangeshade errors` to see what it noted, or `/rangeshade errors copy` to open it ready to copy (Ctrl+C), then paste it into a comment on the addon's CurseForge page or an [issue on GitHub](https://github.com/bizzal70/RangeShade/issues). Read it first: it can name items or characters. `/rangeshade errors clear` empties the log.
+
 ## More from this author
 
 Other small addons for World of Warcraft: Forever, all free:

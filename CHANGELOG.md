@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.5.0
+
+- **Found a bug? Copy it:** when RangeShade hits a Lua error it now notes it (the last 25, repeats counted rather than repeated) and says so in chat once. `/rangeshade errors` lists them, `/rangeshade errors copy` opens them ready to copy into a comment on CurseForge or an issue on GitHub, and `/rangeshade errors clear` empties the log. The game's own error handling is unchanged.
+
 ## 0.4.0
 
 - **Melee shading no longer switches itself off for good.** Where the game won't let addons measure melee distance in a fight, melee buttons are now shaded only out of fights (one chat line says so); before, one refusal turned melee shading off for the whole session. Ranged buttons are shaded as usual.
