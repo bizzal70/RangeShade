@@ -439,3 +439,25 @@ do
     check(again == 0, "the welcome line isn't repeated")
 end
 
+-- 0.5.1: the options window is as wide as its longest line needs, so text
+-- never runs past its edge (a handheld's bigger text did).
+do
+    ns3.ToggleOptions()
+    if not RangeShadeOptions:IsShown() then ns3.ToggleOptions() end
+    local width
+    rawset(RangeShadeOptions, "SetWidth", function(_, w) width = w end)
+    for _, f in ipairs(Frames()) do
+        if rawget(f, "__text") and f.__text:find("Melee abilities too", 1, true) then
+            rawset(f, "GetStringWidth", function() return 400 end)
+        end
+    end
+    ns3.FitOptions()
+    check(width and width >= 400 + 34 + 28, "the options window widens to fit its longest line: " .. tostring(width))
+    for _, f in ipairs(Frames()) do
+        if rawget(f, "__text") and f.__text:find("Melee abilities too", 1, true) then
+            rawset(f, "GetStringWidth", function() return 200 end)
+        end
+    end
+    ns3.FitOptions()
+    check(width == 328, "and keeps its usual width when everything fits: " .. tostring(width))
+end

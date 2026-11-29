@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.5.1
+
+- **The options window fits its text:** it's now as wide as its longest line needs, so on a handheld (or with bigger text) lines like "Melee abilities too (clears at about 10 yards)" no longer run past its edge.
+
 ## 0.5.0
 
 - **Found a bug? Copy it:** when RangeShade hits a Lua error it now notes it (the last 25, repeats counted rather than repeated) and says so in chat once. `/rangeshade errors` lists them, `/rangeshade errors copy` opens them ready to copy into a comment on CurseForge or an issue on GitHub, and `/rangeshade errors clear` empties the log. The game's own error handling is unchanged.

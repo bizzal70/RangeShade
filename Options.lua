@@ -58,6 +58,7 @@ local function CreateRow(parent, y, isCheckbox, getText, isTicked, onClick)
         label:SetPoint("CENTER")
     end
 
+    row.label, row.isCheckbox = label, isCheckbox
     function row.Refresh()
         label:SetText(getText())
         if tick then
@@ -172,10 +173,28 @@ local function CreateWindow()
         end)
 end
 
+-- As wide as the longest line needs (a bigger text size, or a handheld's
+-- scaling, makes the text wider than the window was made for).
+local ROW_WIDTH, WINDOW_WIDTH = 300, 328
+function ns.FitOptions()
+    if not window then return end
+    local widest = ROW_WIDTH
+    for _, control in ipairs(controls) do
+        local width = tonumber((control.label:GetStringWidth())) or 0
+        -- A tick box and its gap come before a checkbox's text; a button's text is centred.
+        local needed = control.isCheckbox and (2 + 14 + 8 + width + 10) or (width + 24)
+        if needed > widest then widest = math.ceil(needed) end
+    end
+    for _, control in ipairs(controls) do control:SetWidth(widest) end
+    window:SetWidth(math.max(WINDOW_WIDTH, widest + 28))
+    return widest
+end
+
 function ns.RefreshOptions()
     for _, control in ipairs(controls) do
         control.Refresh()
     end
+    ns.FitOptions()
 end
 
 function ns.ToggleOptions()
@@ -185,6 +204,8 @@ function ns.ToggleOptions()
     else
         ns.RefreshOptions()
         window:Show()
+        -- Again once the text has been drawn and measured.
+        if C_Timer and C_Timer.After then C_Timer.After(0, function() pcall(ns.FitOptions) end) end
     end
 end
 
