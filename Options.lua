@@ -205,7 +205,7 @@ function ns.ToggleOptions()
         ns.RefreshOptions()
         window:Show()
         -- Again once the text has been drawn and measured.
-        if C_Timer and C_Timer.After then C_Timer.After(0, function() pcall(ns.FitOptions) end) end
+        if C_Timer and C_Timer.After then C_Timer.After(0, function() ns.Try("FitOptions", ns.FitOptions) end) end
     end
 end
 
@@ -233,4 +233,4 @@ local function RegisterSettings()
     local category = Settings.RegisterCanvasLayoutCategory(panel, "RangeShade")
     Settings.RegisterAddOnCategory(category)
 end
-pcall(RegisterSettings)
+ns.Try("RegisterSettings", RegisterSettings)

@@ -314,8 +314,8 @@ local function AddButton(button, icon)
             end
         end)
     end
-    if ns.WatchCooldown then pcall(ns.WatchCooldown, button) end
-    if icon then pcall(MakeBorder, button) end
+    if ns.WatchCooldown then ns.Try("WatchCooldown", ns.WatchCooldown, button) end
+    if icon then ns.Try("MakeBorder", MakeBorder, button) end
 end
 
 -- Finds action buttons: the standard bars by name, and any other button
@@ -467,8 +467,8 @@ frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
         FindButtons()
         C_Timer.NewTicker(CHECK_SECONDS, Check)
         -- Some layouts (the controller's) build their buttons a little later.
-        C_Timer.After(2, function() pcall(FindButtons) end)
-        C_Timer.After(10, function() pcall(FindButtons) end)
+        C_Timer.After(2, function() ns.Try("FindButtons", FindButtons) end)
+        C_Timer.After(10, function() ns.Try("FindButtons", FindButtons) end)
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- A fight over: melee shading may be tried again.
         refusedThisFight = false

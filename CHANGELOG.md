@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.5.2
+
+- **Every failure goes in the error log:** when a part of RangeShade runs into trouble and carries on (the ones it used to catch quietly), that's now noted in the error log too, with which part it was, as well as Lua errors. `/rangeshade errors` shows them; with your saved data shared, they can be read from either device.
+
 ## 0.5.1
 
 - **The options window fits its text:** it's now as wide as its longest line needs, so on a handheld (or with bigger text) lines like "Melee abilities too (clears at about 10 yards)" no longer run past its edge.
