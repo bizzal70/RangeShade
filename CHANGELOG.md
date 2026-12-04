@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.6.0
+
+- **The controller's D-pad moves through the window:** A presses, B closes, and the cursor goes where you look: Up and Down keep to the same column, Left and Right to the same row, and back the way you came returns you.
+
 ## 0.5.2
 
 - **Every failure goes in the error log:** when a part of RangeShade runs into trouble and carries on (the ones it used to catch quietly), that's now noted in the error log too, with which part it was, as well as Lua errors. `/rangeshade errors` shows them; with your saved data shared, they can be read from either device.
