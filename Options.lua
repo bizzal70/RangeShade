@@ -247,7 +247,9 @@ local function RegisterSettings()
     text:SetText("Shades action buttons red when your target is out of range, and flashes them when an ability is ready again.")
     local open = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate,SecureActionButtonTemplate")
     open:SetSize(220, 26)
-    open:SetPoint("TOPLEFT", text, "BOTTOMLEFT", 0, -12)
+    -- A secure button can't be anchored to a line of text (the game refuses
+    -- and the page is never listed): to the page, just below the text.
+    open:SetPoint("TOPLEFT", text:GetParent(), "TOPLEFT", 16, -58 - math.max(15, text.GetStringHeight and tonumber((text:GetStringHeight())) or 30))
     open:SetText("Open RangeShade's options")
     CloseSettingsThen(open, function()
         ns.ToggleOptions()
