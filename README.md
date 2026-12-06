@@ -22,7 +22,7 @@ Type `/rangeshade` (or `/rshade`) to open the options, or use the addon's entry 
 
 ## Melee abilities
 
-On the Forever client the game reports melee abilities as "in range" however far away the target is, so RangeShade measures the distance for those itself. The shortest distance the game will measure for an addon is about 10 yards, so a melee button clears a little before you are actually close enough to hit.
+On the Forever client the game reports melee abilities as "in range" however far away the target is, so RangeShade measures the distance for those itself. The shortest distance the game will measure for an addon is about 10 yards, so a melee button clears a little before you are actually close enough to hit. The game doesn't let addons measure distance in a fight, so melee buttons are shaded only out of fights (when you're picking your next target); ranged ones are shaded in fights too.
 
 ## Known limits
 

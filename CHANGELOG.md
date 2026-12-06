@@ -1,5 +1,10 @@
 # RangeShade
 
+## 0.6.2
+
+- **No more "Interface action failed" at the start of a fight.** The game refuses addons the melee distance check in a fight, and RangeShade used to find that out by trying once each session. It now doesn't ask in fights at all, so melee buttons are shaded only out of fights. Ranged buttons are shaded as before.
+- Less work ten times a second while melee shading is on, and errors from other addons cost less.
+
 ## 0.6.1
 
 - **The button on the game's Settings page closes that window cleanly.** It now presses the Settings window's own Close button, as you would, instead of closing it from the addon. Closing it from an addon could leave the controller stuck afterwards.

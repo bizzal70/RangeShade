@@ -111,10 +111,13 @@ local function InFight()
     return InCombatLockdown and InCombatLockdown() or false
 end
 
--- Whether the melee check may be tried now.
+-- Whether the melee check may be tried now. Never in a fight: the game
+-- refuses addons the distance check there, and each refusal shows
+-- "Interface action failed because of an AddOn" (or offers to switch
+-- RangeShade off).
 local function MeleeAllowed()
     if meleeRefused or refusedThisFight then return false end
-    if refusedInFights and InFight() then return false end
+    if InFight() then return false end
     return true
 end
 
@@ -156,6 +159,27 @@ local function TargetBeyondMelee()
     return Usable(near) and near == false
 end
 
+-- Whether the melee action in a slot can't reach the target (false for
+-- anything else). A named function, not one made afresh for every button
+-- ten times a second.
+local function MeleeOutOfReach(slot)
+    -- Remembered per slot and the spell on it, so a changed button is
+    -- worked out again even if the game's event was missed.
+    local _, id = GetActionInfo(slot)
+    local known = meleeCache[slot]
+    local melee
+    if known and known.id == id then
+        melee = known.melee
+    else
+        melee = IsMelee(slot)
+        meleeCache[slot] = { id = id, melee = melee }
+    end
+    if not melee then return false end
+    -- Asked once per pass over the buttons, not once per button.
+    if ns.beyondThisPass == nil then ns.beyondThisPass = TargetBeyondMelee() end
+    return ns.beyondThisPass
+end
+
 -- Whether the action in a slot cannot reach the target.
 local function OutOfRange(slot)
     if not Usable(slot) or slot == 0 then return false end
@@ -172,23 +196,7 @@ local function OutOfRange(slot)
     -- tried before release. If one of them objects, melee shading switches
     -- itself off with a single message; ordinary range shading, above,
     -- never depends on it.
-    local ok, result = pcall(function()
-        -- Remembered per slot and the spell on it, so a changed button is
-        -- worked out again even if the game's event was missed.
-        local _, id = GetActionInfo(slot)
-        local known = meleeCache[slot]
-        local melee
-        if known and known.id == id then
-            melee = known.melee
-        else
-            melee = IsMelee(slot)
-            meleeCache[slot] = { id = id, melee = melee }
-        end
-        if not melee then return false end
-        -- Asked once per pass over the buttons, not once per button.
-        if ns.beyondThisPass == nil then ns.beyondThisPass = TargetBeyondMelee() end
-        return ns.beyondThisPass
-    end)
+    local ok, result = pcall(MeleeOutOfReach, slot)
     if not ok then
         meleeRefused = true
         ns.Print("Melee shading ran into a problem and has switched itself off: " .. tostring(result))

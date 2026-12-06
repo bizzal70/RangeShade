@@ -393,12 +393,15 @@ do
     Fire("ACTIONBAR_SLOT_CHANGED", 11)
     ns.Check()
     check(ns.Check and ActionButton11.icon.__color and ActionButton11.icon.__color[1] > 0.8, "out of a fight, a far melee target shades a melee button")
-    -- In a fight the game refuses the check.
+    -- In a fight the game refuses the check, so it isn't asked at all
+    -- (each refusal would show "Interface action failed").
     FIGHTING = true
-    local said = #PRINTED
+    local checks = DISTANCE_CHECKS
+    ns.Check()
+    check(DISTANCE_CHECKS == checks, "in a fight it never asks the distance, not even the first time")
+    -- Should the game refuse anyway, it says so once.
     Fire("ADDON_ACTION_BLOCKED", "RangeShade", "CheckInteractDistance()")
     check(PRINTED[#PRINTED]:find("shaded only out of fights", 1, true), "a refusal in a fight says melee is shaded only out of fights")
-    local checks = DISTANCE_CHECKS
     ns.Check()
     check(DISTANCE_CHECKS == checks, "and it stops asking during the fight")
     FIGHTING = false
