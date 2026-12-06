@@ -1,5 +1,10 @@
 # RangeShade
 
+## 0.6.3
+
+- **The controller cursor does less in the background:** it only looks the window over while a controller is in use, and once a second (not four times) while it stays on one button.
+- **The shared controller fixes the other addons got on 4 Dec:** the game's yellow pointer is put away if it stays on screen after a window closes.
+
 ## 0.6.2
 
 - **No more "Interface action failed" at the start of a fight.** The game refuses addons the melee distance check in a fight, and RangeShade used to find that out by trying once each session. It now doesn't ask in fights at all, so melee buttons are shaded only out of fights. Ranged buttons are shaded as before.
