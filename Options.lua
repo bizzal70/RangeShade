@@ -146,7 +146,7 @@ local function CreateWindow()
         function() return ns.db.enabled end,
         function() ns.db.enabled = not ns.db.enabled end)
     CreateRow(window, -74, true,
-        function() return "Melee abilities too (clears at about 10 yards)" end,
+        function() return "Melee abilities too, out of fights (clears at about 10 yards)" end,
         function() return ns.db.melee end,
         function() ns.db.melee = not ns.db.melee end)
     -- Cycles through the strengths.

@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.6.5
+
+- **Clearer melee setting:** it now says melee buttons are shaded out of fights only. In a fight the game won't tell addons how far away your target is, so every melee button turning normal at the pull is expected, not a fault.
+
 ## 0.6.4
 
 - **Its page in the game's Options > AddOns is back:** the game refused to place the page's button (an error at every login), so the page wasn't listed. Fixed.
