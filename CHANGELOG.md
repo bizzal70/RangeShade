@@ -1,5 +1,12 @@
 # RangeShade
 
+## 0.7.1
+
+- With a controller, B closes the loot window again while one of RangeShade's windows is open (it used to close RangeShade's window and leave the loot up).
+- Under the hood: the shared controller files (PadClose.lua, DPad.lua) are now the same in every addon of the suite.
+- Under the hood: README refreshed: it covers the controller layout's and other bar addons' buttons too (not just eight bars), the options table lists every row (glow, minimap button, red border), and "More from this author" is up to date.
+- Under the hood: when something inside the addon goes wrong, the error log keeps every answer the code was giving back (a function returning a gap, like 1, nil, 3, lost the 3).
+
 ## 0.7.0
 
 - **"Show me the flash" in the options:** a button under the flash setting that flashes every button on screen now, so you can see what it looks like (the same as `/rangeshade flash test`). It says in chat how many it flashed.

@@ -2,13 +2,13 @@
 
 Shades action bar buttons red when your target is out of range. An addon for World of Warcraft: Forever (client 1.60.x).
 
-**Flashes buttons when they're ready again:** when an ability comes off cooldown, its button gives two quick bright pulses, so you see it's ready without watching the swirl. In fights only by default (`/rangeshade flash` cycles: in fights, always, off). The short global cooldown never flashes. Pairs well with the game's own "Show Numbers for Cooldowns" (Options > Action Bars).
+**Flashes buttons when they're ready again:** when an ability comes off cooldown, its button gives two quick bright pulses, so you see it's ready without watching the swirl. In fights only by default (`/rangeshade flash` cycles: in fights, always, off). After the flash, the button keeps a soft glow until you use the ability (`/rangeshade glow` turns that off). The short global cooldown never flashes. Pairs well with the game's own "Show Numbers for Cooldowns" (Options > Action Bars).
 
 ## What it does
 
 When an ability cannot reach your target, World of Warcraft only turns the small keybind text on its button red. RangeShade tints the whole icon red, so it is obvious at a glance.
 
-It covers the eight standard action bars. When a button is back in range it gets the game's normal colour back, including the blue out-of-mana tint and the grey unusable one.
+It covers the game's eight standard action bars, the controller layout's round buttons, and the buttons of other action bar addons. If a button is never shaded, `/rangeshade find` looks for buttons again and says how many it watches. When a button is back in range it gets the game's normal colour back, including the blue out-of-mana tint and the grey unusable one.
 
 ## Options
 
@@ -17,10 +17,13 @@ Type `/rangeshade` (or `/rshade`) to open the options, or use the addon's entry 
 | Setting | What it does | Command |
 |---|---|---|
 | Shade out-of-range buttons red | Turns the addon on or off | `/rangeshade on`, `off`, `toggle` |
-| Melee abilities too | Also shades melee attacks (see below) | `/rangeshade melee` |
+| Melee abilities too, out of fights | Also shades melee attacks (see below) | `/rangeshade melee` |
 | Shading | Strong or soft red | `/rangeshade strong`, `soft` |
 | Flash when ready | In fights, always, or off | `/rangeshade flash` |
 | Show me the flash | Flashes every button on screen now, to see what it looks like | `/rangeshade flash test` |
+| Keep glowing until the ability is used | After the flash, a soft glow stays on the button until you use it | `/rangeshade glow` |
+| Show the minimap button | Shows or hides the minimap button | `/rangeshade button` |
+| Red border around them too | A red border on shaded buttons as well, easier to see on a small screen | `/rangeshade border` |
 
 ## Melee abilities
 
@@ -48,19 +51,19 @@ Other small addons for World of Warcraft: Forever, all free:
 - **[MailMate Forever](https://www.curseforge.com/wow/addons/mailmate-forever)** gives you a clean mail window: take everything in a press, and send to your own characters in a press.
 - **[BagMate](https://www.curseforge.com/wow/addons/bagmate)** gives you a clean bank window and clean bags: move things in a press, put materials in all at once, and see what each of your characters keeps. Gear your SecondOpinion plan wants gets its own group.
 - **[GatherLog](https://www.curseforge.com/wow/addons/gatherlog)** remembers ore, herbs, fishing pools, skinning spots, chests and rares across all your characters, and guides you back to the best spots.
-- **[MouseTip](https://www.curseforge.com/wow/addons/mousetip)** shows tooltips at your mouse cursor.
+- **[MouseTip](https://www.curseforge.com/wow/addons/mousetip)** shows tooltips at your mouse cursor, or in a corner of the screen when you use a controller.
 - **[JunkMate](https://www.curseforge.com/wow/addons/junkmate)** sells junk and repairs at vendors, makes room for loot when your bags are full, and tidies your bank.
-- **[AltGlance](https://www.curseforge.com/wow/addons/altglance)** shows all your characters at a glance: level, gold, rested and where you left them.
-- **[SwiftQuest](https://www.curseforge.com/wow/addons/swiftquest)** accepts quests and hands them in as soon as you talk to the quest giver, without ever choosing a reward for you.
+- **[AltGlance](https://www.curseforge.com/wow/addons/altglance)** shows all your characters at a glance: level, gold, rested and where you left them, with a profession planner that says what to send to whom.
+- **[SwiftQuest](https://www.curseforge.com/wow/addons/swiftquest)** accepts quests and hands them in as soon as you talk to the quest giver, without ever choosing a reward for you, and points out which reward is an upgrade.
 - **[SessionRecap](https://www.curseforge.com/wow/addons/sessionrecap)** keeps a running tally of your play session: gold, experience per hour, quests, gathering and loot.
 - **[MacroKit](https://www.curseforge.com/wow/addons/macrokit)** adds ready-made macros for your class and spec, for all nine classes, and never overwrites your own.
-- **[ZoomPad](https://www.curseforge.com/wow/addons/zoompad)** puts big + and - buttons on screen that zoom the camera, made for the Steam Deck touchscreen.
-- **[GamepadMacros](https://www.curseforge.com/wow/addons/gamepadmacros)** adds ready-made macros for controller and Steam Deck players: heal yourself, use a quest item, save and wear gear, leave a group, emotes.
+- **[ZoomPad](https://www.curseforge.com/wow/addons/zoompad)** puts big + and - buttons on screen that zoom the camera, made for handheld touchscreens like the Legion Go and Steam Deck.
+- **[GamepadMacros](https://www.curseforge.com/wow/addons/gamepadmacros)** adds ready-made macros for controller players, on a PC or a handheld like the Legion Go or Steam Deck: heal yourself, use a quest item, eat and drink, save and wear gear, leave a group, emotes.
 - **[FDR - Flight Data Recorder](https://www.curseforge.com/wow/addons/fdr-flight-data-recorder)** times every flight-master flight and counts your next one down to landing.
-- **[AuctionMate](https://www.curseforge.com/wow/addons/auctionmate)** prices what you sell at the auction house just under the lowest listing, and warns before you post far too low. With SecondOpinion, its Upgrades tab shows the gear for sale that your AI picked.
+- **[AuctionMate](https://www.curseforge.com/wow/addons/auctionmate)** gives you a clean auction house window: what to price things at, shopping lists, and which of your auctions are undercut. With SecondOpinion, its Upgrades tab shows the gear for sale that your AI picked.
 - **[TalentMate](https://www.curseforge.com/wow/addons/talentmate)** picks a leveling talent build for your class and the tree you want, from Forever community guides, and says which talent to take with each new point, and why.
 - **[SecondOpinion](https://www.curseforge.com/wow/addons/secondopinion)** records your fights, shows what to fix first with the evidence, and writes a report your own AI (Claude, ChatGPT, any chat) can coach you from. Its plan picks your gear: first at the auction house with AuctionMate, and grouped first in your bags with BagMate.
-- **[CooldownMate](https://www.curseforge.com/wow/addons/cooldownmate)** shows only your abilities on cooldown, in one bar you can drag anywhere, with a countdown. It works with macros and in fights.
+- **[CooldownMate](https://www.curseforge.com/wow/addons/cooldownmate)** shows only your abilities on cooldown, in one bar you can drag anywhere, with a countdown, and your missing buffs above it. It works with macros and in fights.
 
 ## Installing
 
