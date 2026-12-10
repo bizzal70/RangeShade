@@ -284,6 +284,14 @@ ns.borders = borders
 
 local function Check()
     local enabled = ns.db.enabled
+    -- Ten times a second, so the quiet case costs next to nothing: with
+    -- nothing tinted, and shading off or no target to measure against,
+    -- there is nothing to do.
+    if next(shaded) == nil then
+        if not enabled then return end
+        local exists = UnitExists("target")
+        if Usable(exists) and not exists then return end
+    end
     local red = ns.Strength().color
     ns.beyondThisPass = nil
     for _, entry in ipairs(buttons) do
@@ -355,6 +363,18 @@ local function FindButtons()
 end
 ns.FindButtons = FindButtons
 
+-- Flashes every button on screen now, to see what the flash looks like:
+-- /rangeshade flash test and the "Show me the flash" row.
+function ns.ShowFlash()
+    local count = ns.FlashTest and ns.FlashTest() or 0
+    if count == 0 then
+        ns.Print("No action buttons are on screen to flash.")
+    else
+        ns.Print(("Flashed %d button%s that are on screen."):format(count, count == 1 and "" or "s"))
+    end
+    return count
+end
+
 SLASH_RANGESHADE1 = "/rangeshade"
 SLASH_RANGESHADE2 = "/rshade"
 SlashCmdList.RANGESHADE = function(msg)
@@ -413,8 +433,7 @@ SlashCmdList.RANGESHADE = function(msg)
         return
     elseif command == "flash" then
         if (msg or ""):lower():find("test", 1, true) then
-            local count = ns.FlashTest and ns.FlashTest() or 0
-            ns.Print(("Flashed %d button%s that are on screen."):format(count, count == 1 and "" or "s"))
+            ns.ShowFlash()
             return
         end
         for index, mode in ipairs(ns.FLASH_MODES) do
@@ -457,6 +476,7 @@ function RangeShade_OnAddonCompartmentClick()
     ns.ToggleOptions()
 end
 
+local findPending = false   -- a look for buttons is already on its way
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -477,6 +497,17 @@ frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
         -- Some layouts (the controller's) build their buttons a little later.
         C_Timer.After(2, function() ns.Try("FindButtons", FindButtons) end)
         C_Timer.After(10, function() ns.Try("FindButtons", FindButtons) end)
+    elseif event == "GAME_PAD_ACTIVE_CHANGED" then
+        -- Picking up (or putting down) the controller can bring in its own
+        -- round buttons: look for them again, once, a moment later, however
+        -- often the game says it switched.
+        if not findPending and C_Timer and C_Timer.After then
+            findPending = true
+            C_Timer.After(2, function()
+                findPending = false
+                ns.Try("FindButtons", FindButtons)
+            end)
+        end
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- A fight over: melee shading may be tried again.
         refusedThisFight = false
@@ -505,7 +536,7 @@ frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
     end
 end)
 for _, event in ipairs({ "ADDON_ACTION_FORBIDDEN", "ADDON_ACTION_BLOCKED", "PLAYER_REGEN_ENABLED", "ACTIONBAR_SLOT_CHANGED",
-        "ACTIONBAR_PAGE_CHANGED", "UPDATE_BONUS_ACTIONBAR", "PLAYER_ENTERING_WORLD" }) do
+        "ACTIONBAR_PAGE_CHANGED", "UPDATE_BONUS_ACTIONBAR", "PLAYER_ENTERING_WORLD", "GAME_PAD_ACTIVE_CHANGED" }) do
     pcall(frame.RegisterEvent, frame, event)
 end
 

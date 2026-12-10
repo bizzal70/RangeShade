@@ -1,5 +1,11 @@
 # RangeShade
 
+## 0.7.0
+
+- **"Show me the flash" in the options:** a button under the flash setting that flashes every button on screen now, so you can see what it looks like (the same as `/rangeshade flash test`). It says in chat how many it flashed.
+- **Picking up a controller finds its buttons:** RangeShade looks for action buttons again a moment after you switch between controller and mouse, so the controller layout's round buttons are shaded without a reload or `/rangeshade find`.
+- **Less work when there's nothing to shade:** with no target, or shading off, the ten-a-second check now stops at once.
+
 ## 0.6.5
 
 - **Clearer melee setting:** it now says melee buttons are shaded out of fights only. In a fight the game won't tell addons how far away your target is, so every melee button turning normal at the pull is expected, not a fault.

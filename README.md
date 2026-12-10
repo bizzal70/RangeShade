@@ -19,6 +19,8 @@ Type `/rangeshade` (or `/rshade`) to open the options, or use the addon's entry 
 | Shade out-of-range buttons red | Turns the addon on or off | `/rangeshade on`, `off`, `toggle` |
 | Melee abilities too | Also shades melee attacks (see below) | `/rangeshade melee` |
 | Shading | Strong or soft red | `/rangeshade strong`, `soft` |
+| Flash when ready | In fights, always, or off | `/rangeshade flash` |
+| Show me the flash | Flashes every button on screen now, to see what it looks like | `/rangeshade flash test` |
 
 ## Melee abilities
 

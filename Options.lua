@@ -99,7 +99,7 @@ end
 
 local function CreateWindow()
     window = CreateFrame("Frame", addonName .. "Options", UIParent)
-    window:SetSize(328, 288)
+    window:SetSize(328, 318)
     -- Where you last put it, or the middle.
     local saved = ns.db.optionsPoint
     if type(saved) == "table" and saved[1] then
@@ -161,21 +161,21 @@ local function CreateWindow()
                 end
             end
         end)
-    CreateRow(window, -228, true,
+    CreateRow(window, -258, true,
         function() return "Red border around them too (small screens)" end,
         function() return ns.db.border end,
         function()
             ns.db.border = not ns.db.border
             if not ns.db.border then for _, border in pairs(ns.borders or {}) do border:Hide() end end
         end)
-    CreateRow(window, -200, true,
+    CreateRow(window, -230, true,
         function() return "Show the minimap button" end,
         function() return ns.db.minimapButton end,
         function()
             ns.db.minimapButton = not ns.db.minimapButton
             ns.UpdateMinimapButton()
         end)
-    CreateRow(window, -172, true,
+    CreateRow(window, -202, true,
         function() return "Keep glowing until the ability is used" end,
         function() return ns.db.glow end,
         function()
@@ -194,6 +194,12 @@ local function CreateWindow()
                 end
             end
         end)
+    -- The flash on every button now, to see what it looks like (as
+    -- /rangeshade flash test does).
+    CreateRow(window, -172, false,
+        function() return "Show me the flash" end,
+        nil,
+        function() ns.ShowFlash() end)
 end
 
 -- As wide as the longest line needs (a bigger text size, or a handheld's

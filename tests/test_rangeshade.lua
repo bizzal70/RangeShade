@@ -55,6 +55,9 @@ Fire("ADDON_LOADED", "RangeShade"); Fire("PLAYER_LOGIN")
 local tick = TICKERS[1]
 check(type(tick) == "function" and ns.db.enabled and ns.db.strength == "strong", "it starts checking at login, with default settings")
 
+-- Something targeted (friendly, so only the game's own range answer counts):
+-- with no target there's nothing to measure against, and nothing is shaded.
+TARGET = { hostile = false, near = true }
 HAS_RANGE[1], IN_RANGE[1] = true, false
 HAS_RANGE[2], IN_RANGE[2] = true, true
 HAS_RANGE[150], IN_RANGE[150] = true, false
@@ -139,7 +142,7 @@ local checksBefore = DISTANCE_CHECKS
 tick()
 check(colour(ActionButton7) == WHITE and DISTANCE_CHECKS == checksBefore, "if the game refuses the melee check, it is not asked again and melee buttons clear")
 check(colour(ActionButton1) == RED, "while ordinary range shading carries on")
-TARGET = nil
+TARGET = { hostile = false, near = true }
 
 -- options window
 SlashCmdList.RANGESHADE("")
@@ -148,7 +151,7 @@ local rows = {}
 for _, f in ipairs(Frames()) do
     if rawget(f, "Refresh") and f.__scripts.OnClick then rows[#rows + 1] = f end
 end
-check(#rows == 7, "the options have seven controls")
+check(#rows == 8, "the options have eight controls")
 rows[1].__scripts.OnClick(rows[1])
 check(not ns.db.enabled and colour(ActionButton1) == WHITE, "the first switches shading off, taking effect at once")
 rows[1].__scripts.OnClick(rows[1])
@@ -159,8 +162,60 @@ rows[3].__scripts.OnClick(rows[3])
 check(ns.db.strength == "soft" and colour(ActionButton1) == SOFT, "the third changes the strength, taking effect at once")
 rows[3].__scripts.OnClick(rows[3])
 check(ns.db.strength == "strong", "and comes back round")
+-- 0.7.0: "Show me the flash", the same as /rangeshade flash test.
+local showFlash
+for _, row in ipairs(rows) do if row.label:GetText() == "Show me the flash" then showFlash = row end end
+check(showFlash and not showFlash.isCheckbox, "the options have a Show me the flash button")
+local printedBefore0 = #PRINTED
+showFlash.__scripts.OnClick(showFlash)
+check(#PRINTED == printedBefore0 + 1 and (PRINTED[#PRINTED]:find("Flashed ", 1, true) or PRINTED[#PRINTED]:find("No action buttons", 1, true)),
+    "which flashes the buttons and says so: " .. tostring(PRINTED[#PRINTED]))
 RangeShade_OnAddonCompartmentClick()
 check(not RangeShadeOptions:IsShown(), "the minimap addon list entry toggles the options")
+
+-- 0.7.0: the ten-a-second check does nothing when there's nothing to do.
+do
+    local asked = 0
+    local realInRange = C_ActionBar.IsActionInRange
+    C_ActionBar.IsActionInRange = function(slot) asked = asked + 1; return realInRange(slot) end
+    -- (InRange was looked up at load: count through HasRange instead.)
+    local realHas = C_ActionBar.HasRangeRequirements
+    C_ActionBar.HasRangeRequirements = function(slot) asked = asked + 1; return realHas(slot) end
+    TARGET = nil
+    -- A fresh copy, with nothing shaded yet.
+    local sinceLoad = LoadAddon(ADDON_DIR, "RangeShade")
+    Fire("ADDON_LOADED", "RangeShade"); Fire("PLAYER_LOGIN")
+    local tick2 = TICKERS[#TICKERS]
+    asked = 0
+    tick2()
+    check(asked == 0, "with no target and nothing shaded, the check asks the game nothing")
+    TARGET = { hostile = false, near = true }
+    tick2()
+    check(asked > 0 and colour(ActionButton1) == RED, "with a target it checks again and shades")
+    sinceLoad.db.enabled = false
+    tick2()
+    check(colour(ActionButton1) ~= RED, "shading switched off clears it")
+    asked = 0
+    tick2()
+    check(asked == 0, "and with shading off and nothing shaded, it asks nothing")
+    sinceLoad.db.enabled = true
+    C_ActionBar.IsActionInRange, C_ActionBar.HasRangeRequirements = realInRange, realHas
+end
+
+-- 0.7.0: picking up the controller looks for its buttons again, once.
+do
+    AFTERS = {}
+    Fire("GAME_PAD_ACTIVE_CHANGED", true)
+    local pending = #AFTERS
+    for _ = 1, 4 do Fire("GAME_PAD_ACTIVE_CHANGED", false) end
+    check(pending >= 1 and #AFTERS == pending, "however often the game says the controller switched, one look is queued")
+    local searched = 0
+    EnumerateFrames = function(after) if after == nil then searched = searched + 1 end end
+    local timers = AFTERS; AFTERS = {}
+    for _, fn in ipairs(timers) do fn() end
+    check(searched >= 1, "a controller switch looks for buttons again, a moment later (" .. searched .. " looks)")
+    EnumerateFrames = nil
+end
 SlashCmdList.RANGESHADE("help")
 
 -- a part of the game's API behaving unexpectedly must not stop everything
