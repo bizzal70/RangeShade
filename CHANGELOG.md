@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.7.2
+
+- The minimap button's tooltip goes away when you press the button, so it no longer covers the window it opens (seen with a controller).
+
 ## 0.7.1
 
 - With a controller, B closes the loot window again while one of RangeShade's windows is open (it used to close RangeShade's window and leave the loot up).
