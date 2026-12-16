@@ -477,6 +477,10 @@ function RangeShade_OnAddonCompartmentClick()
 end
 
 local findPending = false   -- a look for buttons is already on its way
+-- Controller on and off are each looked through once a session (the round
+-- buttons are kept): every switch cost ~50 ms on a handheld (LagCheck,
+-- Legion Go, 2026-12-14).
+local padLooked = {}
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -501,6 +505,9 @@ frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
         -- Picking up (or putting down) the controller can bring in its own
         -- round buttons: look for them again, once, a moment later, however
         -- often the game says it switched.
+        local state = loaded and true or false
+        if padLooked[state] then return end
+        padLooked[state] = true   -- a look already on its way covers it too
         if not findPending and C_Timer and C_Timer.After then
             findPending = true
             C_Timer.After(2, function()

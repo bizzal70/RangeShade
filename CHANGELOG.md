@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.7.3
+
+- Less lag on a handheld: switching between the trackpad or screen and the controller no longer looks through every frame of the game's interface each time (a short stall on every switch). It now looks once for controller on and once for off.
+
 ## 0.7.2
 
 - The minimap button's tooltip goes away when you press the button, so it no longer covers the window it opens (seen with a controller).

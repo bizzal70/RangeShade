@@ -214,6 +214,15 @@ do
     local timers = AFTERS; AFTERS = {}
     for _, fn in ipairs(timers) do fn() end
     check(searched >= 1, "a controller switch looks for buttons again, a moment later (" .. searched .. " looks)")
+    local function RunAll() local t = AFTERS; AFTERS = {}; for _, fn in ipairs(t) do fn() end end
+    local before = searched
+    Fire("GAME_PAD_ACTIVE_CHANGED", true); RunAll()
+    check(searched == before, "the controller on again later: already looked, no new look (no stall)")
+    Fire("GAME_PAD_ACTIVE_CHANGED", false); RunAll()
+    check(searched == before, "controller off: covered by the look already made, no new one")
+    before = searched
+    for _ = 1, 3 do Fire("GAME_PAD_ACTIVE_CHANGED", true); RunAll(); Fire("GAME_PAD_ACTIVE_CHANGED", false); RunAll() end
+    check(searched == before, "after that, switching back and forth looks no more")
     EnumerateFrames = nil
 end
 SlashCmdList.RANGESHADE("help")
