@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.7.4
+
+- **B, A, X and Y no longer stop working after you close a window by touching the screen.** Back on the controller, the closed window still held them.
+
 ## 0.7.3
 
 - Less lag on a handheld: switching between the trackpad or screen and the controller no longer looks through every frame of the game's interface each time (a short stall on every switch). It now looks once for controller on and once for off.
