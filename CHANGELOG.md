@@ -1,5 +1,11 @@
 # RangeShade
 
+## 0.9.0
+
+- **Out-of-range buttons get a small mark too:** a white circle with a slash in the top left corner, so you don't have to tell by the red alone. It works on the controller's round buttons and the normal bars, and stays clear of item counts, macro names and keys. On from the start; turn it off in the options or with `/rangeshade mark`.
+- American spelling throughout.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 0.8.0
 
 - **With a controller, a line under the window says what each button does right now,** and changes as you move. The pictures match your controller: Cross and Circle on PlayStation, A and B on Xbox, Nintendo's own letters. They only show while the game's controller cursor is on the window.

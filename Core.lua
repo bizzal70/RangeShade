@@ -35,6 +35,8 @@ local defaults = {
     flash = "combat",
     -- After the flash, keep a soft glow until the ability is used (Flash.lua).
     glow = true,
+    -- A small mark on shaded buttons, for anyone who can't tell by the red.
+    mark = true,
     -- A red border around shaded buttons too (Core.lua).
     border = false,
     -- The minimap button (MinimapButton.lua), and where on the rim it sits.
@@ -282,6 +284,35 @@ local function MakeBorder(button)
 end
 ns.borders = borders
 
+-- 4. A small mark on a shaded button, a white circle with a slash, so it
+-- doesn't take telling red from green. Top left: the count and a macro's name
+-- are at the bottom, the key or the game's range dot at the top right. (Not
+-- an X: that is a button on a controller.)
+local marks = {}
+local function MakeMark(button)
+    local mark = button:CreateTexture(nil, "OVERLAY", nil, 7)
+    mark:SetTexture("Interface\\AddOns\\RangeShade\\art\\far")
+    mark:Hide()
+    marks[button] = mark
+    return mark
+end
+ns.marks = marks
+
+-- Fitted to the button each time it appears: buttons can be resized. A
+-- little in from the corner, for the controller's round ones.
+local function ShowMark(button)
+    local mark = marks[button]
+    if not mark then return end
+    if not ns.db.mark then mark:Hide(); return end
+    if mark:IsShown() then return end
+    local width = button.GetWidth and button:GetWidth()
+    if not Usable(width) or type(width) ~= "number" or width <= 0 then width = 36 end
+    mark:SetSize(width * 0.38, width * 0.38)
+    mark:ClearAllPoints()
+    mark:SetPoint("TOPLEFT", button, "TOPLEFT", width * 0.1, -width * 0.1)
+    mark:Show()
+end
+
 local function Check()
     local enabled = ns.db.enabled
     -- Ten times a second, so the quiet case costs next to nothing: with
@@ -303,16 +334,19 @@ local function Check()
                 Tint(entry.icon, red)
                 local border = borders[button]
                 if border then border:SetShown(ns.db.border and true or false) end
+                ShowMark(button)
             elseif shaded[button] then
                 shaded[button] = nil
                 Restore(entry.icon, slot)
                 if borders[button] then borders[button]:Hide() end
+                if marks[button] then marks[button]:Hide() end
             end
         end
     end
 end
 
 ns.Check = Check
+function ns.IsShaded(button) return shaded[button] == true end
 
 local seen = {}   -- button -> true once added
 ns.buttons = buttons
@@ -331,7 +365,10 @@ local function AddButton(button, icon)
         end)
     end
     if ns.WatchCooldown then ns.Try("WatchCooldown", ns.WatchCooldown, button) end
-    if icon then ns.Try("MakeBorder", MakeBorder, button) end
+    if icon then
+        ns.Try("MakeBorder", MakeBorder, button)
+        ns.Try("MakeMark", MakeMark, button)
+    end
 end
 
 -- Finds action buttons: the standard bars by name, and any other button
@@ -399,6 +436,12 @@ SlashCmdList.RANGESHADE = function(msg)
         ns.Print("Red border around out-of-range buttons " .. (ns.db.border and "on." or "off."))
         ns.RefreshOptions()
         return
+    elseif command == "mark" then
+        ns.db.mark = not ns.db.mark
+        Check()
+        ns.Print("Mark on out-of-range buttons " .. (ns.db.mark and "on." or "off."))
+        ns.RefreshOptions()
+        return
     elseif command == "button" then
         ns.db.minimapButton = not ns.db.minimapButton
         ns.UpdateMinimapButton()
@@ -460,6 +503,7 @@ SlashCmdList.RANGESHADE = function(msg)
         ns.Print("/rangeshade flash test - flash every button now, to see what it looks like")
         ns.Print("/rangeshade glow - keep a ready ability glowing until you use it, on or off")
         ns.Print("/rangeshade button - show or hide the minimap button")
+        ns.Print("/rangeshade mark - a small mark on out-of-range buttons too, on or off")
         ns.Print("/rangeshade border - a red border around out-of-range buttons too, on or off")
         ns.Print("/rangeshade find - look for action buttons again, and say how many were found")
         ns.Print("/rangeshade debug - list what the game reports for each button, to diagnose shading")
@@ -524,7 +568,7 @@ frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
     elseif event == "PLAYER_ENTERING_WORLD" then
         if ns.db and not ns.db.welcomed then
             ns.db.welcomed = true
-            ns.Print("On: out-of-range buttons turn red, and buttons flash when an ability is ready again in a fight. /rangeshade or the minimap button for options.")
+            ns.Print("On: out-of-range buttons turn red with a small mark, and buttons flash when an ability is ready again in a fight. /rangeshade or the minimap button for options.")
         end
     elseif loaded == addonName and Usable(blockedFunction) and blockedFunction:find("CheckInteractDistance", 1, true) then
         -- The game refused the melee distance check. In a fight that only

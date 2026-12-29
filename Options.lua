@@ -99,7 +99,7 @@ end
 
 local function CreateWindow()
     window = CreateFrame("Frame", addonName .. "Options", UIParent)
-    window:SetSize(328, 318)
+    window:SetSize(328, 346)
     -- Where you last put it, or the middle.
     local saved = ns.db.optionsPoint
     if type(saved) == "table" and saved[1] then
@@ -162,6 +162,10 @@ local function CreateWindow()
             end
         end)
     CreateRow(window, -258, true,
+        function() return "A small mark on them too, not just the color" end,
+        function() return ns.db.mark end,
+        function() ns.db.mark = not ns.db.mark end)
+    CreateRow(window, -286, true,
         function() return "Red border around them too (small screens)" end,
         function() return ns.db.border end,
         function()

@@ -6,9 +6,9 @@ Shades action bar buttons red when your target is out of range. An addon for Wor
 
 ## What it does
 
-When an ability cannot reach your target, World of Warcraft only turns the small keybind text on its button red. RangeShade tints the whole icon red, so it is obvious at a glance.
+When an ability cannot reach your target, World of Warcraft only turns the small keybind text on its button red. RangeShade tints the whole icon red and puts a small mark on it (a white circle with a slash), so it is obvious at a glance, also if you can't easily tell red from green.
 
-It covers the game's eight standard action bars, the controller layout's round buttons, and the buttons of other action bar addons. If a button is never shaded, `/rangeshade find` looks for buttons again and says how many it watches. When a button is back in range it gets the game's normal colour back, including the blue out-of-mana tint and the grey unusable one.
+It covers the game's eight standard action bars, the controller layout's round buttons, and the buttons of other action bar addons. If a button is never shaded, `/rangeshade find` looks for buttons again and says how many it watches. When a button is back in range it gets the game's normal color back, including the blue out-of-mana tint and the gray unusable one.
 
 ## Options
 
@@ -23,6 +23,7 @@ Type `/rangeshade` (or `/rshade`) to open the options, or use the addon's entry 
 | Show me the flash | Flashes every button on screen now, to see what it looks like | `/rangeshade flash test` |
 | Keep glowing until the ability is used | After the flash, a soft glow stays on the button until you use it | `/rangeshade glow` |
 | Show the minimap button | Shows or hides the minimap button | `/rangeshade button` |
+| A small mark on them too, not just the color | A white circle with a slash in the corner of shaded buttons, on unless you turn it off | `/rangeshade mark` |
 | Red border around them too | A red border on shaded buttons as well, easier to see on a small screen | `/rangeshade border` |
 
 ## Melee abilities
@@ -89,6 +90,6 @@ To also upload to CurseForge and Wago, two things are needed once:
 
 Before each release: raise `## Version:` in `RangeShade.toc` and add the version to `CHANGELOG.md`.
 
-## Licence
+## License
 
 MIT. See `LICENSE`.

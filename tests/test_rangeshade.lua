@@ -68,20 +68,20 @@ check(colour(MultiBar5Button3) == RED, "on the extra action bars too")
 check(colour(ActionButton2) == "untouched" and colour(ActionButton3) == "untouched" and colour(MultiBarLeftButton1) == "untouched", "buttons in range, without a range, or empty are left alone")
 
 ActionButton1:UpdateUsable()
-check(colour(ActionButton1) == RED, "when the game recolours a shaded button, the shade goes straight back on")
+check(colour(ActionButton1) == RED, "when the game recolors a shaded button, the shade goes straight back on")
 ActionButton2:UpdateUsable()
-check(colour(ActionButton2) == WHITE, "but a button in range keeps the game's colour")
+check(colour(ActionButton2) == WHITE, "but a button in range keeps the game's color")
 
 IN_RANGE[1] = true
 tick()
-check(colour(ActionButton1) == WHITE, "coming back into range restores the normal colour")
+check(colour(ActionButton1) == WHITE, "coming back into range restores the normal color")
 
 IN_RANGE[1] = false; tick()
 IN_RANGE[1] = nil; USABILITY[1] = { false, true }; tick()
-check(colour(ActionButton1) == BLUE, "losing the target restores the game's out-of-mana colour where that applies")
+check(colour(ActionButton1) == BLUE, "losing the target restores the game's out-of-mana color where that applies")
 IN_RANGE[1] = false; tick()
 IN_RANGE[1] = nil; USABILITY[1] = { false, false }; tick()
-check(colour(ActionButton1) == GREY, "or its unusable colour")
+check(colour(ActionButton1) == GREY, "or its unusable color")
 USABILITY[1] = nil
 
 IN_RANGE[1] = 0; tick()
@@ -151,7 +151,7 @@ local rows = {}
 for _, f in ipairs(Frames()) do
     if rawget(f, "Refresh") and f.__scripts.OnClick then rows[#rows + 1] = f end
 end
-check(#rows == 8, "the options have eight controls")
+check(#rows == 9, "the options have nine controls")
 rows[1].__scripts.OnClick(rows[1])
 check(not ns.db.enabled and colour(ActionButton1) == WHITE, "the first switches shading off, taking effect at once")
 rows[1].__scripts.OnClick(rows[1])
@@ -483,6 +483,21 @@ do
     checks = DISTANCE_CHECKS
     ns.Check()
     check(DISTANCE_CHECKS == checks + 1, "the distance is measured once per pass, not per button")
+    -- The mark (0.9.0): on from the start, and nothing to do with the border.
+    check(ns.db.mark, "the mark starts on")
+    ns.Check()
+    check(ns.marks[ActionButton11] and ns.marks[ActionButton11]:IsShown() and not ns.borders[ActionButton11]:IsShown(), "a shaded button has the mark")
+    local unshadedMarks = 0
+    for button, mark in pairs(ns.marks) do if mark:IsShown() and not ns.IsShaded(button) then unshadedMarks = unshadedMarks + 1 end end
+    check(unshadedMarks == 0, "no other button has it")
+    SlashCmdList.RANGESHADE("mark")
+    check(not ns.marks[ActionButton11]:IsShown(), "/rangeshade mark takes it off at once")
+    SlashCmdList.RANGESHADE("mark")
+    check(ns.marks[ActionButton11]:IsShown(), "and puts it back")
+    SlashCmdList.RANGESHADE("off")
+    check(not ns.marks[ActionButton11]:IsShown(), "shading off: no mark")
+    SlashCmdList.RANGESHADE("on")
+    check(ns.marks[ActionButton11]:IsShown(), "shading on: the mark again")
     -- The red border.
     check(not ns.db.border, "the red border starts off")
     SlashCmdList.RANGESHADE("border")
@@ -491,6 +506,7 @@ do
     TARGET = { hostile = true, near = true }
     ns.Check()
     check(not ns.borders[ActionButton11]:IsShown(), "and it goes when the target is in reach")
+    check(not ns.marks[ActionButton11]:IsShown(), "so does the mark")
     SlashCmdList.RANGESHADE("border")
     TARGET = nil
     SPELLS[11], SPELLS[12] = nil, nil
