@@ -1,5 +1,12 @@
 # RangeShade
 
+## 0.10.0
+
+- **New: How to use.** One short page with pictures: what a red button means, melee abilities, what a flash means, and changing how it looks. New players see it once, the first time they open the options. Everyone can open it with **How to use** at the top of the options, or `/rangeshade how`.
+- The options window is solid now, so nothing shows through from behind.
+- **Your controller's own button names everywhere:** PlayStation and Nintendo controllers get their own button names in RangeShade's texts.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 0.9.0
 
 - **Out-of-range buttons get a small mark too:** a white circle with a slash in the top left corner, so you don't have to tell by the red alone. It works on the controller's round buttons and the normal bars, and stays clear of item counts, macro names and keys. On from the start; turn it off in the options or with `/rangeshade mark`.

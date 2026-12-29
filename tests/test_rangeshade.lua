@@ -145,6 +145,30 @@ check(colour(ActionButton1) == RED, "while ordinary range shading carries on")
 TARGET = { hostile = false, near = true }
 
 -- options window
+-- "How to use": first, once, for a new player (HowTo.lua).
+do
+    local page
+    local function Heads() local all = {} for _, s in ipairs(page.steps) do local t = s.head:GetText() if t and t ~= "" then all[#all + 1] = t end end return table.concat(all, " / ") end
+    local function Text(at) return page.steps[at].text:GetText() end
+    local function Close() page:Hide(); page.__scripts.OnHide(page) end      -- the game says so when a window closes
+    local function Pad(on, run) local old = ns.PadHints.PadUI; ns.PadHints.PadUI = function() return on end; run(); ns.PadHints.PadUI = old end
+    check(ns.db.howToDue == true, "how to use: due for a new install")
+    Pad(false, function() SlashCmdList.RANGESHADE("") end)
+    page = ns.howToPage
+    check(page and page:IsShown() and not ns.OptionsShown() and not ns.db.howToDue, "how to use: first, before the options")
+    check(Heads() == "A button turns red / Melee abilities / A button flashes / Make it yours", "how to use: its steps: " .. Heads())
+    Close()
+    check(RangeShadeOptions:IsShown(), "how to use: Got it goes on to the options")
+    local how = RangeShadeOptions.how
+    local function Press() how.__scripts.OnClick(how) end
+    ns.db.melee, ns.db.flash, ns.db.mark = false, "off", false
+    Press()
+    check(Heads() == "A button turns red / Make it yours" and not Text(1):find("slash", 1, true), "how to use: only what is switched on")
+    ns.db.melee, ns.db.flash, ns.db.mark = true, "combat", true
+    Close()
+    SlashCmdList.RANGESHADE("")
+    check(not ns.OptionsShown() and not page:IsShown(), "how to use: closed, both")
+end
 SlashCmdList.RANGESHADE("")
 check(RangeShadeOptions:IsShown(), "/rangeshade opens the options")
 local rows = {}
@@ -525,6 +549,7 @@ end
 -- 0.5.1: the options window is as wide as its longest line needs, so text
 -- never runs past its edge (a handheld's bigger text did).
 do
+    ns3.db.howToDue = nil      -- (How to use is tested above)
     ns3.ToggleOptions()
     if not RangeShadeOptions:IsShown() then ns3.ToggleOptions() end
     local width

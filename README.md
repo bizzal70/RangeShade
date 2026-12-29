@@ -12,6 +12,8 @@ It covers the game's eight standard action bars, the controller layout's round b
 
 ## Options
 
+New here? **How to use**, at the top of the options (or `/rangeshade how`), is one short page with the few things to know. It shows by itself the first time a new player opens the options.
+
 Type `/rangeshade` (or `/rshade`) to open the options, or use the addon's entry in the minimap's addon list.
 
 | Setting | What it does | Command |
@@ -38,7 +40,7 @@ On the Forever client the game reports melee abilities as "in range" however far
 
 ## Controller
 
-With the game's controller menus on, a line under the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo).
+With the game's controller menus on, a line under the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo). This page uses the Xbox names: on a PlayStation controller A is Cross, B is Circle, X is Square and Y is Triangle, and on a Nintendo one A and B, and X and Y, are the other way around.
 
 With a game controller, the **B** button closes the RangeShade options, like the X and Escape do. While a window is open, B closes it; once it is closed, B goes back to whatever you have it set to. When a fight starts, B goes straight back to its usual job, even with the window open.
 

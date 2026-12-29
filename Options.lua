@@ -120,7 +120,7 @@ local function CreateWindow()
         ns.db.optionsPoint = { point, relativePoint, x, y }
     end)
     window:Hide()
-    Fill(window, 0.05, 0.05, 0.06, 0.97)
+    Fill(window, 0.05, 0.05, 0.06, 1)
     Outline(window, 0.55)
     -- Lets Escape close the window.
     tinsert(UISpecialFrames, addonName .. "Options")
@@ -129,6 +129,7 @@ local function CreateWindow()
     local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 14, -12)
     title:SetText("RangeShade")
+    window.title = title
 
     local close = CreateFrame("Button", nil, window)
     close:SetSize(30, 30)
@@ -140,6 +141,9 @@ local function CreateWindow()
     closeLabel:SetPoint("CENTER")
     closeLabel:SetText("x")
     close:SetScript("OnClick", function() window:Hide() end)
+    window.how = ns.HowToButton(window, "How to use", 92, 24)
+    window.how:SetPoint("RIGHT", close, "LEFT", -4, 0)
+    window.how:SetScript("OnClick", function() ns.ShowHowTo(window) end)
 
     CreateRow(window, -46, true,
         function() return "Shade out-of-range buttons red" end,
@@ -219,7 +223,9 @@ function ns.FitOptions()
         if needed > widest then widest = math.ceil(needed) end
     end
     for _, control in ipairs(controls) do control:SetWidth(widest) end
-    window:SetWidth(math.max(WINDOW_WIDTH, widest + 28))
+    -- Wide enough for the title beside How to use as well.
+    local titleWidth = tonumber((window.title:GetStringWidth())) or 0
+    window:SetWidth(math.ceil(math.max(WINDOW_WIDTH, widest + 28, titleWidth + (tonumber((window.how:GetWidth())) or 92) + 66)))
     return widest
 end
 
@@ -230,11 +236,44 @@ function ns.RefreshOptions()
     ns.FitOptions()
 end
 
+function ns.OptionsShown()
+    return window ~= nil and window:IsShown() and true or false
+end
+
+-- The steps "How to use" shows (HowTo.lua): they follow the settings, and
+-- whether a controller is used.
+ns.HOWTO = {
+    title = "How to use RangeShade",
+    back = "To see this again: RangeShade's minimap button opens its options. How to use is at the top.",
+    steps = function()
+        local steps, db, pad = {}, ns.db, ns.PadHints.PadUI()
+        local function Step(icon, head, text)
+            steps[#steps + 1] = { icon = "Interface\\Icons\\" .. icon, head = head, text = text }
+        end
+        Step("Ability_Hunter_SniperShot", "A button turns red", db.enabled
+            and "Your target is too far away for it. Move closer and it clears."
+                .. (db.mark and " A small circle with a slash marks it too." or "")
+            or "That's switched off now. Tick Shade out-of-range buttons red in RangeShade's options.")
+        if db.enabled and db.melee then
+            Step("INV_Sword_04", "Melee abilities",
+                "They only turn red outside fights, and clear at about 10 yards. In a fight the game doesn't tell addons that distance.")
+        end
+        if db.flash ~= "off" then
+            Step("Spell_Nature_Lightning", "A button flashes",
+                "Its ability is ready again." .. (db.glow and " It keeps a soft glow until you use it." or "")
+                .. (db.flash == "combat" and " This happens in fights only." or ""))
+        end
+        Step("INV_Misc_Gear_01", "Make it yours",
+            "RangeShade's options have a softer red, a border, and when to flash. Press Show me the flash to see it now.")
+        return steps
+    end,
+}
+
 function ns.ToggleOptions()
     if not window then CreateWindow() end
     if window:IsShown() then
         window:Hide()
-    else
+    elseif not ns.HowToFirst(window) then
         ns.RefreshOptions()
         window:Show()
         -- Again once the text has been drawn and measured.

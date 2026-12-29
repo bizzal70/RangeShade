@@ -419,6 +419,9 @@ SlashCmdList.RANGESHADE = function(msg)
     if command == "" or command == "options" then
         ns.ToggleOptions()
         return
+    elseif command == "how" or command == "howto" then
+        ns.ShowHowTo(ns.OptionsShown() and RangeShadeOptions or nil)
+        return
     elseif command == "on" then
         ns.db.enabled = true
     elseif command == "off" then
@@ -531,7 +534,7 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function(self, event, loaded, blockedFunction)
     if event == "ADDON_LOADED" then
         if loaded ~= addonName then return end
-        RangeShadeDB = RangeShadeDB or {}
+        if RangeShadeDB == nil then RangeShadeDB = { howToDue = true } end    -- "How to use", once (HowTo.lua)
         for key, value in pairs(defaults) do
             if RangeShadeDB[key] == nil then
                 RangeShadeDB[key] = value
