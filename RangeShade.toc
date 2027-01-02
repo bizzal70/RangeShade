@@ -3,7 +3,7 @@
 ## Notes: Shades action bar buttons red when your target is out of range, and flashes them when they come off cooldown. Type /rangeshade.
 ## Author: bizzal70
 ## Category: Bizzal's Forever Toolkit
-## Version: 0.10.1
+## Version: 0.10.2
 ## SavedVariables: RangeShadeDB
 ## IconTexture: Interface\Icons\Ability_Hunter_SniperShot
 ## AddonCompartmentFunc: RangeShade_OnAddonCompartmentClick

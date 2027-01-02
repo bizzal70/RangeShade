@@ -182,6 +182,33 @@ local function MeleeOutOfReach(slot)
     return ns.beyondThisPass
 end
 
+-- Whether a slot's spell isn't aimed at the target at all: a totem, a buff
+-- or a racial used on yourself. The Forever client gives those a range too,
+-- and reports them out of range of a far enemy (a shaman's Stoneskin Totem,
+-- Stoneform and Find Treasure were red in every pull, 31 Dec 2026), or, for
+-- the melee check, "harmful" with a reach of 0. A spell with no reach of its
+-- own starts from you, whatever is targeted. One that can't be cast on
+-- enemies counts too, while an enemy is targeted.
+local harmfulCache = {}      -- spell id -> whether it can be cast on enemies, or "unknown"
+local function OnYourself(slot)
+    local actionType, id, subType = GetActionInfo(slot)
+    if not Usable(actionType) or not Usable(id) or type(id) ~= "number" then return false end
+    if actionType ~= "spell" and not (actionType == "macro" and Usable(subType) and subType == "spell") then return false end
+    if SpellReach(id) == 0 then return true end
+    local harmful = harmfulCache[id]
+    if harmful == nil then
+        harmful = "unknown"
+        if C_Spell and C_Spell.IsSpellHarmful then
+            local ok, value = pcall(C_Spell.IsSpellHarmful, id)
+            if ok and Usable(value) then harmful = value end
+        end
+        harmfulCache[id] = harmful
+    end
+    if harmful ~= false then return false end
+    local enemy = UnitCanAttack("player", "target")
+    return Usable(enemy) and enemy or false
+end
+
 -- Whether the action in a slot cannot reach the target.
 local function OutOfRange(slot)
     if not Usable(slot) or slot == 0 then return false end
@@ -190,7 +217,7 @@ local function OutOfRange(slot)
         local inRange = InRange(slot)
         -- nil means there is nothing to measure against (no target).
         if Usable(inRange) and (inRange == false or inRange == 0) then
-            return true
+            return not OnYourself(slot)
         end
     end
     if not ns.db.melee or not MeleeAllowed() then return false end
@@ -199,6 +226,7 @@ local function OutOfRange(slot)
     -- itself off with a single message; ordinary range shading, above,
     -- never depends on it.
     local ok, result = pcall(MeleeOutOfReach, slot)
+    if ok and result and OnYourself(slot) then return false end
     if not ok then
         meleeRefused = true
         ns.Print("Melee shading ran into a problem and has switched itself off: " .. tostring(result))

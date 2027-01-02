@@ -1,5 +1,9 @@
 # RangeShade
 
+## 0.10.2
+
+- **Fixed: totems, buffs and racials turned red when an enemy was far away.** They are used on yourself, so distance doesn't matter: Stoneskin Totem, Stoneform and Find Treasure, for example. Now only spells that need to reach your target turn red.
+
 ## 0.10.1
 
 - **Easier to find in the game's addon list:** it now sits under one heading with the other addons, Bizzal's Forever Toolkit.

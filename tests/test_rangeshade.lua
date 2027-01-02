@@ -67,6 +67,31 @@ check(colour(ActionButton1) == RED, "a button whose action cannot reach the targ
 check(colour(MultiBar5Button3) == RED, "on the extra action bars too")
 check(colour(ActionButton2) == "untouched" and colour(ActionButton3) == "untouched" and colour(MultiBarLeftButton1) == "untouched", "buttons in range, without a range, or empty are left alone")
 
+-- Spells used on yourself (a totem, a racial): never red for a far enemy.
+do
+    local harm = { [901] = false, [902] = true, [903] = false }
+    C_Spell.IsSpellHarmful = function(id) return harm[id] end
+    local realInfo = GetActionInfo
+    GetActionInfo = function(slot)
+        if slot == 4 then return "spell", 901 elseif slot == 5 then return "spell", 902
+        elseif slot == 6 then return "macro", 901, "spell" elseif slot == 7 then return "macro", 902, "spell" end
+        return realInfo(slot)
+    end
+    for slot = 4, 7 do HAS_RANGE[slot], IN_RANGE[slot] = true, false end
+    TARGET = { hostile = true, near = false }
+    tick()
+    check(colour(ActionButton4) == "untouched" and colour(ActionButton6) == "untouched", "a totem or a buff isn't red for a far enemy, in a macro neither")
+    check(colour(ActionButton5) == RED and colour(ActionButton7) == RED, "an attack still is, in a macro too")
+    TARGET = { hostile = false, near = true }
+    tick()
+    check(colour(ActionButton4) == RED, "a heal is red for a friend too far away")
+    C_Spell.IsSpellHarmful = nil
+    for slot = 4, 7 do HAS_RANGE[slot], IN_RANGE[slot] = nil, nil end
+    TARGET = { hostile = false, near = true }; tick()
+    for slot = 4, 7 do _G["ActionButton" .. slot].icon.__color = nil end
+    GetActionInfo = realInfo
+end
+
 ActionButton1:UpdateUsable()
 check(colour(ActionButton1) == RED, "when the game recolors a shaded button, the shade goes straight back on")
 ActionButton2:UpdateUsable()
@@ -120,7 +145,7 @@ check(colour(ActionButton7) == "untouched", "with no target, a melee button is l
 TARGET = { hostile = true, near = false }
 tick()
 check(colour(ActionButton7) == RED, "a melee ability is shaded when the target is beyond melee, though the game calls it in range")
-check(colour(ActionButton10) == RED, "so is an attack with no reach of its own")
+check(colour(ActionButton10) == "untouched", "one with no reach of its own starts from you (a totem, a racial): never red")
 check(colour(ActionButton8) == "untouched" and colour(ActionButton9) == "untouched", "a ranged spell in range and a buff are not")
 TARGET.near = true
 tick()
